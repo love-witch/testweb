@@ -25,15 +25,15 @@ function draw(){const r=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round
  // 글자: 앞에 그린 것과 겹치면 건너뛴다
  c.setTransform(r,0,0,r,0,0);c.textAlign='center';c.textBaseline='middle';const used=[];
  for(const p of shown()){const[x,y]=px(...p.p);used.push([x-62,y-68,x+62,y+26])}used.push([0,0,W,58],[W-104,H-120,W,H]);
- const label=(t,x,y,size,col,wt,dot)=>{const[a,b]=px(x,y);if(a<-20||a>W+20||b<-10||b>H+10)return;c.font=`${wt} ${size}px "IBM Plex Sans KR","Noto Sans KR",sans-serif`;const m=c.measureText(t).width/2+5,yy=dot?b+13:b,q=[a-m,(dot?b-5:yy-size*.7),a+m,yy+size*.7];
+ const label=(t,x,y,size,col,wt,dot)=>{const[a,b]=px(x,y);if(a<-20||a>W+20||b<-10||b>H+10)return;c.font=`${wt} ${size}px Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif`;const m=c.measureText(t).width/2+5,yy=dot?b+13:b,q=[a-m,(dot?b-5:yy-size*.7),a+m,yy+size*.7];
   if(used.some(u=>q[0]<u[2]&&q[2]>u[0]&&q[1]<u[3]&&q[3]>u[1]))return;used.push(q);if(dot){c.fillStyle=col;c.beginPath();c.arc(a,b,4,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(a,b,1.7,0,7);c.fill()}
   c.strokeStyle=look.halo;c.lineWidth=3.5;c.strokeText(t,a,yy);c.fillStyle=col;c.fillText(t,a,yy)};
- for(const[lon,lat]of[[126.945,37.5265],[127.018,37.5325],[127.0605,37.528],[126.9905,37.5125]])label('한강',...at(lon,lat),14,look.river,600);
+ for(const[lon,lat]of[[126.945,37.5265],[127.018,37.5325],[127.0605,37.528],[126.9905,37.5125]])label('한강',...at(lon,lat),14,look.river,500);
  const y=q=>(data.span[1]-q)*K;
- for(const n of['성수동','연남동','한남동']){const d=data.dong.find(d=>d[0]===n);if(d&&z>.045)label(n,d[1],y(d[2]),15,look.text,700)}
- if(z<.075)for(const d of data.gu)label(d[0],d[1],y(d[2]),14,look.text,600);
- if(z>.075)for(const d of data.st)label(d[0],d[1],y(d[2]),13,look.st,600,true);
- if(z>.075)for(const d of data.dong)label(d[0],d[1],y(d[2]),13,look.text,600);
+ for(const n of['성수동','연남동','한남동']){const d=data.dong.find(d=>d[0]===n);if(d&&z>.045)label(n,d[1],y(d[2]),15,look.text,600)}
+ if(z<.075)for(const d of data.gu)label(d[0],d[1],y(d[2]),14,look.text,500);
+ if(z>.075)for(const d of data.st)label(d[0],d[1],y(d[2]),13,look.st,500,true);
+ if(z>.075)for(const d of data.dong)label(d[0],d[1],y(d[2]),13,look.text,500);
  for(const p of pins){const[x,y]=px(...p.p),o=!p.no&&x>-50&&x<W+50&&y>-10&&y<H+90;p.el.style.visibility=o?'':'hidden';p.el.style.transform=`translate(${x}px,${y}px) translate(-50%,-63px)`}}
 let last='';function tell(){const a=shown().filter(p=>{const[x,y]=px(...p.p);return x>=0&&x<=W&&y>=0&&y<=H}).map(p=>p.id),k=a.join();if(k!==last){last=k;on(a)}}
 function frame(t){if(anim)anim(t);if(dirty){dirty=false;draw();if(!anim)tell()}requestAnimationFrame(frame)}
@@ -47,7 +47,7 @@ async function init(canvas,holder,stores,change){cv=canvas;box=holder;cx=cv.getC
  L.water=path(data.water.flat(),true);L.park=path(data.park.flat(),true);for(const k of['r1','r2','r3','r4','r5','rail'])L[k]=path(data[k]);
  pins=stores.map(s=>({id:s.id,p:at(...s.pos),el:s.pin}));holder.append(...pins.map(p=>p.el));
  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const first=W===1;W=w;H=h;if(first)fit(pins.map(p=>p.id),0);else clamp()};size();new ResizeObserver(size).observe(cv);
- const theme=()=>{look=dark()?LOOK.dark:LOOK.light;dirty=true};theme();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});document.fonts?.ready.then(()=>{dirty=true});
+ const theme=()=>{look=dark()?LOOK.dark:LOOK.light;dirty=true};theme();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);document.fonts?.addEventListener?.('loadingdone',()=>{dirty=true});new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});document.fonts?.ready.then(()=>{dirty=true});
  const pts=new Map(),mid=()=>{const a=[...pts.values()];return a.length>1?{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2,d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}:{...a[0],d:0}};let m0=null;
  const pos=e=>{const b=cv.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};
  const drag=(el,self)=>{let far=0;el.addEventListener('pointerdown',e=>{far=0;anim=null;el.setPointerCapture(e.pointerId);pts.set(e.pointerId,pos(e));m0=mid()});
