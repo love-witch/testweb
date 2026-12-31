@@ -35,7 +35,7 @@ function rest(){if(!hold)return;const h=hold;hold=null;for(const b of keys)b.cla
 function step(x,y,s){const v=62*RAD*s;yaw-=x*v;pitch+=y*v;dirty=true}
 function turn(now){const s=Math.min(.05,(now-was)/1e3)||0;was=now;if(hold&&spot&&!busy){hold.t+=s;step(hold.x,hold.y,s*Math.min(1,.45+hold.t*1.6))}}
 for(const b of keys){b.addEventListener('pointerdown',e=>{if(hold||e.button)return;e.preventDefault();b.setPointerCapture(e.pointerId);hold={id:e.pointerId,t:0};hush();aim(...b.dataset.d.split(',').map(Number))});
- b.addEventListener('pointermove',e=>{if(hold?.id!==e.pointerId)return;const r=pad.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=r.top+r.height/2-e.clientY;if(Math.hypot(x,y)<16)return;const a=Math.round(Math.atan2(y,x)/(Math.PI/4))*Math.PI/4;aim(+Math.cos(a).toFixed(3),+Math.sin(a).toFixed(3))});
+ b.addEventListener('pointermove',e=>{if(hold?.id!==e.pointerId)return;const r=b.getBoundingClientRect(),[p,q]=b.dataset.d.split(',').map(Number),x=e.clientX-r.left-r.width/2+p*26,y=r.top+r.height/2-e.clientY+q*26;if(Math.hypot(x,y)<14)return;const a=Math.round(Math.atan2(y,x)/(Math.PI/4))*Math.PI/4;aim(+Math.cos(a).toFixed(3),+Math.sin(a).toFixed(3))});
  for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,e=>{if(hold?.id===e.pointerId)rest()});
  b.addEventListener('click',e=>{if(e.detail===0&&spot&&!busy){hush();step(...b.dataset.d.split(',').map(Number),.2)}})}
 stage.addEventListener('contextmenu',e=>e.preventDefault());addEventListener('blur',rest);document.addEventListener('visibilitychange',rest);
