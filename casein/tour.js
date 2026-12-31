@@ -54,7 +54,9 @@ async function open(tour,poster,alt){const me=++turnNo;close(true);turnNo=me;t=t
   for(const k in tour.spots)if(me===turnNo&&k!==tour.start)await Promise.all(files(tour,tour.spots[k]).map(n=>pic(n,()=>{}))).catch(()=>{})}
  catch(e){if(me===turnNo){busy=false;$('hint').textContent=e.message==='webgl'?'이 브라우저에서는 3D를 열 수 없어요':'3D를 불러오지 못했어요. 인터넷을 확인해 주세요'}}}
 function close(){rest();pad.hidden=true;turnNo++;t=spot=null;busy=false;big(false);cv.classList.remove('on');$('fade').classList.remove('on');box.replaceChildren();for(const i of['where','move','hint'])$(i).textContent=''}
-function big(on){stage.classList.toggle('big',on);$('fi').setAttribute('d',on?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5');$('full').setAttribute('aria-label',on?'3D 화면 작게 보기':'3D 화면 크게 보기');dirty=true}
+// 크게 볼 때 휴대폰의 뒤로 가기는 매장을 닫지 않고 화면만 줄인다
+let guard=null;
+function big(on){if(on&&!guard&&window.CloseWatcher)try{guard=new CloseWatcher();guard.onclose=()=>{guard=null;big(false)}}catch{}if(!on&&guard){const g=guard;guard=null;g.onclose=null;g.destroy()}stage.classList.toggle('big',on);$('fi').setAttribute('d',on?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5');$('full').setAttribute('aria-label',on?'3D 화면 작게 보기':'3D 화면 크게 보기');dirty=true}
 const pts=new Map();let pinch=0;const gap=()=>{const[a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)},zoom=k=>{fov=Math.min(cap(),Math.max(25,Math.min(fov,cap())*k));dirty=true},hush=()=>{if(!touched&&spot){touched=true;$('hint').textContent=''}};
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2)pinch=gap()});
 cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;if(busy||!spot)return;hush();if(pts.size===2){const g=gap();if(pinch&&g)zoom(pinch/g);pinch=g;return}if(pts.size>2)return;const k=cam.fov*RAD/stage.clientHeight;yaw+=dx*k;pitch+=dy*k;dirty=true});
