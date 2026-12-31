@@ -43,7 +43,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
 function show(id,tex){const s=t.spots[id];at=id;spot=s;const pano=t.type==='pano',sph=t.type==='ball';strip.visible=pano;ball.visible=sph;for(const n of WALLS)walls[n].visible=!pano&&!sph;
  const paint=(m,x)=>{m.material.map=x;m.material.needsUpdate=true};
  if(sph)paint(ball,tex[0]);else if(pano){paint(strip,tex[0]);bend(s.arc,tex[0].image.naturalWidth/tex[0].image.naturalHeight);strip.rotation.y=s.turn}else{WALLS.forEach((n,i)=>paint(walls[n],tex[i]));room(t.room,s.eye)}
- yaw=s.yaw;pitch=s.pitch;fov=pano?50:62;$('where').textContent=s.name;$('move').textContent=s.next[1];
+ yaw=s.yaw;pitch=s.pitch;fov=pano?50:62;$('where').textContent=s.name;$('move').textContent=s.next?s.next[1]:'';
  box.replaceChildren(...s.links.map(([to,l])=>{const b=document.createElement('button');b.className='spot';b.innerHTML='<i><svg viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg></i><span></span>';b.lastChild.textContent=l;b.onclick=()=>go(to);return b}));dirty=true}
 async function go(id){if(busy||!t)return;busy=true;const me=turnNo;$('fade').classList.add('on');
  try{const[tex]=await Promise.all([Promise.all(files(t,t.spots[id]).map(n=>pic(n,()=>{}))),wait(230)]);if(me===turnNo)show(id,tex)}catch{if(me===turnNo){$('hint').textContent='사진을 불러오지 못했어요. 다시 눌러 주세요.'}}

@@ -34,7 +34,12 @@ function draw(){const r=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round
  if(z<.075)for(const d of data.gu)label(d[0],d[1],y(d[2]),14,look.text,500);
  if(z>.075)for(const d of data.st)label(d[0],d[1],y(d[2]),13,look.st,500,true);
  if(z>.075)for(const d of data.dong)label(d[0],d[1],y(d[2]),13,look.text,500);
- for(const p of pins){const[x,y]=px(...p.p),o=!p.no&&x>-50&&x<W+50&&y>-10&&y<H+90;p.el.style.visibility=o?'':'hidden';p.el.style.transform=`translate(${x}px,${y}px) translate(-50%,-63px)`}}
+ // 겹치는 매장은 하나로 묶고 몇 곳이 더 있는지 숫자로 보여 준다. 누르면 갈라질 만큼 확대한다
+ const seen=[];for(const p of[...pins].sort((a,b)=>b.el.classList.contains('on')-a.el.classList.contains('on'))){const[x,y]=px(...p.p),o=!p.no&&x>-50&&x<W+50&&y>-10&&y<H+90,c=o&&v.z<.85&&seen.find(c=>Math.abs(c.x-x)<54&&Math.abs(c.y-y)<66);p.more=[];if(c)c.p.more.push(p.id);else if(o)seen.push({p,x,y});p.el.style.visibility=o&&!c?'':'hidden';p.el.style.transform=`translate(${x}px,${y}px) translate(-50%,-63px)`}
+ for(const{p}of seen){const n=p.more.length?'+'+p.more.length:'';if((p.el.dataset.n||'')!==n){p.el.dataset.n=n;p.el.setAttribute('aria-label',p.el.lastChild.textContent+(n?` 외 ${p.more.length}곳, 확대해서 보기`:' 보기'))}}}
+// 묶인 곳이면 확대하고 true를 돌려준다
+function split(id){const p=pins.find(p=>p.id===id);if(!p?.more?.length)return false;const g=[p,...pins.filter(q=>p.more.includes(q.id))];let k=99;for(const q of g.slice(1)){const dx=Math.abs(q.p[0]-p.p[0]),dy=Math.abs(q.p[1]-p.p[1]);k=Math.min(k,Math.min(66/(dx||1e-6),78/(dy||1e-6)))}
+ fly(g.reduce((n,q)=>n+q.p[0],0)/g.length,g.reduce((n,q)=>n+q.p[1],0)/g.length-24/Math.min(.9,k),Math.max(k,v.z*1.2));return true}
 let last='';function tell(){const a=shown().filter(p=>{const[x,y]=px(...p.p);return x>=0&&x<=W&&y>=0&&y<=H}).map(p=>p.id),k=a.join();if(k!==last){last=k;on(a)}}
 function frame(t){if(anim)anim(t);if(dirty){dirty=false;draw();if(!anim)tell()}requestAnimationFrame(frame)}
 const zoomAt=(k,x=W/2,y=H/2)=>{const a=(x-W/2)/v.z+v.x,b=(y-H/2)/v.z+v.y;v.z=Math.min(.9,Math.max(minZ(),v.z*k));v.x=a-(x-W/2)/v.z;v.y=b-(y-H/2)/v.z;clamp()};
@@ -60,4 +65,4 @@ async function init(canvas,holder,stores,change){cv=canvas;box=holder;cx=cv.getC
  requestAnimationFrame(frame)}
 // 조건에 맞는 매장의 핀만 보인다
 function only(ids){for(const p of pins)p.no=!ids.includes(p.id);last='-';dirty=true}
-return{init,fit,only,zoom:k=>{const z=v.z*k;fly(v.x,v.y,z,250)}}})();
+return{init,fit,only,split,zoom:k=>{const z=v.z*k;fly(v.x,v.y,z,250)}}})();
