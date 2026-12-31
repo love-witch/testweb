@@ -7,7 +7,7 @@
 <meta property="og:title" content="case:in 카세인"><meta property="og:description" content="가기 전에, 안에서 먼저 보는 매장 지도 (시제품)"><meta property="og:type" content="website"><meta property="og:url" content="https://love-witch.github.io/testweb/casein/"><meta property="og:image" content="https://love-witch.github.io/testweb/casein/og.jpg">
 <meta name="theme-color" content="#4a2be6"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234a2be6'/%3E%3Ccircle cx='16' cy='10.500' r='4' fill='%23c8ff00'/%3E%3Ccircle cx='16' cy='21.500' r='4' fill='%23c8ff00'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css?v=10a8989d"></head><body>
 <header><h1><button id="home" aria-label="case:in 처음 화면">case<i>:</i>in</button></h1><p>가기 전에, 안에서 먼저 보는 매장 지도</p><form id="sf" role="search"><input id="q" type="search" placeholder="매장, 메뉴 검색" aria-label="매장, 메뉴, 지역 검색" autocomplete="off" enterkeyhint="search"></form><button id="about">안내</button></header>
 <main>
 <section id="map" aria-label="서울 지도"><canvas id="mc" tabindex="0" role="application" aria-label="지도. 방향키로 움직이고 더하기, 빼기 키로 확대와 축소를 해요."></canvas><div id="pins"></div>
@@ -16,10 +16,11 @@
 <small id="credit">© OpenStreetMap contributors, Overture Maps</small></section>
 <section id="list" aria-label="매장 목록"><div id="conds" role="group" aria-label="조건 고르기"></div><h2 id="count" role="status">매장을 불러오는 중</h2><ul id="items"></ul><p id="sample">시제품이라 매장, 가격, 리뷰는 모두 지어낸 샘플이에요. <button id="about2">자세히 보기</button></p></section>
 <article id="detail" hidden aria-label="매장 상세">
-<div id="stage"><img id="poster" alt=""><canvas id="vc" tabindex="0" role="img" aria-label="매장 실내. 옆으로 밀거나 방향키로 둘러볼 수 있어요."></canvas><div id="spots"></div><div id="fade"></div>
+<div id="stage"><img id="poster" alt=""><canvas id="vc" tabindex="0" role="img" aria-label="매장 실내. 밀거나 방향키, 화살표 단추로 둘러볼 수 있어요."></canvas><div id="spots"></div><div id="fade"></div>
 <button id="back" aria-label="목록으로 돌아가기"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button id="full" aria-label="3D 화면 크게 보기"><svg viewBox="0 0 24 24"><path id="fi"/></svg></button>
 <p id="hint" role="status"></p>
+<div id="pad" role="group" aria-label="둘러보기 화살표" hidden><button data-d="0,1" aria-label="위쪽 보기"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button><button data-d="-1,0" aria-label="왼쪽 보기"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button data-d="1,0" aria-label="오른쪽 보기"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button data-d="0,-1" aria-label="아래쪽 보기"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div>
 <div id="bar"><span id="where"></span><button id="move"></button></div></div>
 <div id="info"></div></article>
 </main>
@@ -27,7 +28,7 @@
 <p>눌러 보면서 흐름을 확인하는 시제품이에요. 매장 세 곳은 모두 지어낸 샘플이고, 이름, 위치, 면적, 전화번호, 가격, 소식, 리뷰도 실제가 아니에요.</p>
 <h3>지금 되는 것</h3><p>지도 움직이기와 지역 고르기, 지도 안의 매장 목록, 검색과 조건 고르기, 매장 상세, 3D 실내 둘러보기, 사진 크게 보기, 저장, 공유, 길찾기 연결. 저장한 매장과 직접 쓴 리뷰는 지금 쓰는 기기에만 남고 다른 사람에게는 보이지 않아요.</p>
 <h3>아직 없는 것</h3><p>로그인, 여러 사람이 함께 보는 리뷰, 점주와 관리자 화면, 플레인서치 연동. 지도는 실제 서울 지도 자료로 그린 임시 지도이고, 나중에 카카오맵으로 바꿀 수 있어요.</p>
-<h3>샘플 실내</h3><p>카페와 편집숍은 휴대폰 파노라마 방식, 식당은 벽 사진 방식이에요. 카페는 자유 이용 사진(Poly Haven의 Comfy Cafe, Lythwood Lounge)이고, 위층은 다른 건물 사진이에요. 식당과 편집숍은 컴퓨터로 그린 가상의 공간이에요. 메뉴와 상품 사진도 컴퓨터로 그린 그림이에요.</p>
+<h3>샘플 실내</h3><p>카페와 편집숍은 천장과 바닥까지 담긴 360도 그림, 식당은 벽, 바닥, 천장 사진을 붙인 방식이에요. 카페는 자유 이용 사진(Poly Haven의 Comfy Cafe, Lythwood Lounge)이고, 위층은 다른 건물 사진이에요. 식당과 편집숍은 컴퓨터로 그린 가상의 공간이에요. 메뉴와 상품 사진도 컴퓨터로 그린 그림이에요.</p>
 <button id="dx" data-x>닫기</button></dialog>
 <dialog id="dv" aria-label="사진 크게 보기"><div id="roll" tabindex="0" autofocus></div><p id="cap" role="status"></p><div class="flip"><button id="pv">이전</button><button data-x>닫기</button><button id="nx">다음</button></div></dialog>
 <dialog id="dr" aria-labelledby="rh"><form id="rf" novalidate><h2 id="rh" tabindex="-1" autofocus></h2><p class="note">시제품이라 로그인 없이 써 볼 수 있어요. 지금 쓰는 기기에만 저장돼요.</p>
@@ -35,5 +36,5 @@
 <label for="rt">내용</label><textarea id="rt" rows="4" maxlength="500" placeholder="어떤 점이 좋았는지 적어 주세요"></textarea>
 <div class="flip"><button type="button" data-x>닫기</button><button type="button" id="rd">지우기</button><button class="cta">저장하기</button></div></form></dialog>
 <p id="toast" role="status"></p>
-<script src="map.js"></script><script src="tour.js"></script><script src="app.js"></script>
+<script src="map.js?v=77994cb9"></script><script src="tour.js?v=66726609"></script><script src="app.js?v=2207db0a"></script>
 </body></html>

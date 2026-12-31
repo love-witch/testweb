@@ -98,7 +98,7 @@ $('sf').addEventListener('submit',e=>{e.preventDefault();$('q').blur()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')&&!$('detail').hidden)$('back').click()});
 $('detail').addEventListener('scroll',()=>{const d=$('detail'),bs=[...document.querySelectorAll('nav button')];if(!bs.length)return;const top=d.getBoundingClientRect().top+90;let c=bs[0];for(const b of bs)if($(b.dataset.to).getBoundingClientRect().top<=top)c=b;for(const b of bs)b.setAttribute('aria-current',b===c)},{passive:true});
 addEventListener('hashchange',route);
-(async()=>{try{const r=await fetch('stores.json');if(!r.ok)throw 0;stores=await r.json();
+(async()=>{try{const r=await fetch('stores.json',{cache:'no-cache'});if(!r.ok)throw 0;stores=await r.json();
  for(const s of stores){const b=document.createElement('button');b.className='pin';b.setAttribute('aria-label',s.name+' 보기');b.innerHTML='<span></span><b></b>';b.firstChild.style.backgroundImage=`url("${thumb(s)}"),var(--grad)`;b.lastChild.textContent=s.name.replace('샘플 ','');b.addEventListener('click',()=>go(s.id));s.pin=b}
  $('areas').innerHTML=['전체',...stores.map(s=>s.area)].map((a,i)=>`<button data-a="${esc(a)}" aria-pressed="${!i}">${esc(a)}</button>`).join('');$('areas').onclick=e=>{if(e.target.dataset.a)pick(e.target.dataset.a)};
  $('conds').innerHTML=Object.keys(CONDS).map(c=>`<button data-c="${c}" aria-pressed="false">${c}</button>`).join('');$('conds').onclick=e=>{const c=e.target.dataset.c;if(!c)return;cond.has(c)?cond.delete(c):cond.add(c);filter(false)};
