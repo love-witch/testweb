@@ -18,6 +18,7 @@ function bend(arc,ratio){const N=128,A=arc*RAD,h=A/ratio/2,p=[],u=[],ix=[];for(l
 function room([w,d,h],[ex,ez,ey]){const Q=Math.PI/2,put=(n,x,y,z,rx,ry,a,b)=>{const m=walls[n];m.position.set(x-w*ex,y-ey,z-d*ez);m.rotation.set(rx,ry,0);m.scale.set(a,b,1)};
  put('front',w/2,h/2,0,0,0,w,h);put('back',w/2,h/2,d,0,Math.PI,w,h);put('left',0,h/2,d/2,0,Q,d,h);put('right',w,h/2,d/2,0,-Q,d,h);put('floor',w/2,0,d/2,-Q,0,w,d);put('ceiling',w/2,h,d/2,Q,0,w,d)}
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),dir=(y,p)=>new THREE.Vector3(-Math.sin(y)*Math.cos(p),Math.sin(p),-Math.cos(y)*Math.cos(p));
+// 파노라마는 위아래로 볼 여유가 남게 조금 좁게(50도) 시작한다
 // 너무 넓게 보면 가장자리가 늘어난다. 세로 62도, 가로 80도까지만
 const cap=()=>Math.min(62,Math.atan(Math.tan(40*RAD)*stage.clientHeight/stage.clientWidth)*2/RAD);
 // 파노라마 바깥의 빈 곳이 보이지 않게 한다
@@ -31,14 +32,14 @@ const wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
 function show(id,tex){const s=t.spots[id];at=id;spot=s;const pano=t.type==='pano';strip.visible=pano;for(const n of WALLS)walls[n].visible=!pano;
  const paint=(m,x)=>{m.material.map=x;m.material.needsUpdate=true};
  if(pano){paint(strip,tex[0]);bend(s.arc,tex[0].image.naturalWidth/tex[0].image.naturalHeight);strip.rotation.y=s.turn}else{WALLS.forEach((n,i)=>paint(walls[n],tex[i]));room(t.room,s.eye)}
- yaw=s.yaw;pitch=s.pitch;fov=62;$('where').textContent=s.name;$('move').textContent=s.next[1];
+ yaw=s.yaw;pitch=s.pitch;fov=pano?50:62;$('where').textContent=s.name;$('move').textContent=s.next[1];
  box.replaceChildren(...s.links.map(([to,l])=>{const b=document.createElement('button');b.className='spot';b.innerHTML='<i><svg viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg></i><span></span>';b.lastChild.textContent=l;b.onclick=()=>go(to);return b}));dirty=true}
 async function go(id){if(busy||!t)return;busy=true;const me=turnNo;$('fade').classList.add('on');
  try{const[tex]=await Promise.all([Promise.all(files(t,t.spots[id]).map(n=>pic(n,()=>{}))),wait(230)]);if(me===turnNo)show(id,tex)}catch{if(me===turnNo){$('hint').textContent='사진을 불러오지 못했어요. 다시 눌러 주세요.'}}
  if(me===turnNo){busy=false;await wait(50);$('fade').classList.remove('on')}}
 async function open(tour,poster,alt){const me=++turnNo;close(true);turnNo=me;t=tour;busy=true;touched=false;got=0;$('poster').src=poster;$('poster').alt=alt;const say=n=>{if(me===turnNo)$('hint').textContent=`3D 불러오는 중 ${(n/1e6).toFixed(1)}MB`};$('hint').textContent='3D 불러오는 중';
  try{await libs();if(!ren)try{build()}catch(e){ren=null;throw Error('webgl')}
-  const tex=await Promise.all(files(tour,tour.spots[tour.start]).map(n=>pic(n,say)));if(me!==turnNo)return;show(tour.start,tex);cv.classList.add('on');busy=false;$('hint').textContent='옆으로 밀어서 둘러보세요';
+  const tex=await Promise.all(files(tour,tour.spots[tour.start]).map(n=>pic(n,say)));if(me!==turnNo)return;show(tour.start,tex);cv.classList.add('on');busy=false;$('hint').textContent='사진을 밀어서 둘러보세요';
   for(const k in tour.spots)if(me===turnNo&&k!==tour.start)await Promise.all(files(tour,tour.spots[k]).map(n=>pic(n,()=>{}))).catch(()=>{})}
  catch(e){if(me===turnNo){busy=false;$('hint').textContent=e.message==='webgl'?'이 브라우저에서는 3D를 열 수 없어요':'3D를 불러오지 못했어요. 인터넷을 확인해 주세요'}}}
 function close(){turnNo++;t=spot=null;busy=false;big(false);cv.classList.remove('on');$('fade').classList.remove('on');box.replaceChildren();for(const i of['where','move','hint'])$(i).textContent=''}

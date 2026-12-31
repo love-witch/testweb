@@ -35,9 +35,12 @@ li:last-child .row{border:0}.row img{width:124px;height:92px;object-fit:cover;bo
 .none{padding:18px 0}.none button,#dx,.cta{margin-top:12px;background:var(--grad);color:#fff;font-weight:500;border-radius:9px;padding:0 18px}
 #detail{position:absolute;inset:0;background:var(--bg);overflow:auto;z-index:5;scroll-padding-top:60px}
 #stage{position:relative;height:min(56%,480px);min-height:270px;background:#cfcbdc;overflow:hidden;color:#fff}
+/* 사진 위에서는 둘러보기만, 사진 아래에서는 화면 내리기만 한다 */
+#stage,#stage *{touch-action:none}
+#info::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
 #stage.big{position:fixed;inset:0;height:100%;max-height:none;z-index:9}
 #poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#vc{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .3s}#vc.on{opacity:1}.big #vc{touch-action:none}#vc:focus-visible{outline-offset:-3px}
+#vc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;opacity:0;transition:opacity .3s}#vc.on{opacity:1}#vc:focus-visible{outline-offset:-3px}
 #back,#full{position:absolute;top:10px;width:46px;height:46px;border-radius:50%;background:#17112ed9;display:grid;place-items:center}#back{left:12px}#full{right:12px}
 #hint{position:absolute;top:18px;left:50%;transform:translateX(-50%);background:#17112ed9;border-radius:15px;padding:3px 13px;font-size:14px;white-space:nowrap;transition:opacity .4s;pointer-events:none}#hint:empty{opacity:0}
 #bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}
@@ -62,7 +65,7 @@ dialog{border:0;border-radius:16px;width:min(560px,calc(100% - 32px));max-height
 @media(max-width:859px){#zoom{grid-auto-flow:column;bottom:10px}}
 @media(max-width:1000px){header p{display:none}#sf{flex:1}}
 @media(min-width:860px){main{grid-template:minmax(0,1fr)/440px minmax(0,1fr)}#map{grid-area:1/2}#list{grid-area:1/1}#detail{grid-area:1/1;position:relative;inset:auto}#stage{height:46%}}
-@media(max-height:480px) and (max-width:859px){main{grid-template:minmax(0,1fr)/1fr 1fr}#stage{height:100%}}
+@media(max-height:480px) and (max-width:859px){main{grid-template:minmax(0,1fr)/1fr 1fr}#stage{height:calc(100% - 76px);min-height:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 html,body{overscroll-behavior:none}html{-webkit-text-size-adjust:100%}button{-webkit-tap-highlight-color:transparent}
 #map,#stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#poster{-webkit-user-drag:none;pointer-events:none}
