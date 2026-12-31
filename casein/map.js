@@ -30,7 +30,7 @@ function draw(){const r=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round
   c.strokeStyle=look.halo;c.lineWidth=3.5;c.strokeText(t,a,yy);c.fillStyle=col;c.fillText(t,a,yy)};
  for(const[lon,lat]of[[126.945,37.5265],[127.018,37.5325],[127.0605,37.528],[126.9905,37.5125]])label('한강',...at(lon,lat),14,look.river,500);
  const y=q=>(data.span[1]-q)*K;
- for(const n of['성수동','연남동','한남동']){const d=data.dong.find(d=>d[0]===n);if(d&&z>.045)label(n,d[1],y(d[2]),15,look.text,600)}
+ for(const n of['성수동','연남동','한남동']){const d=data.dong.find(d=>d[0]===n);if(d&&z>.045)label(n,d[1],y(d[2]),15,look.text,500)}
  if(z<.075)for(const d of data.gu)label(d[0],d[1],y(d[2]),14,look.text,500);
  if(z>.075)for(const d of data.st)label(d[0],d[1],y(d[2]),13,look.st,500,true);
  if(z>.075)for(const d of data.dong)label(d[0],d[1],y(d[2]),13,look.text,500);
