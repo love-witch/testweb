@@ -1,15 +1,15 @@
 // 임시 지도: 실제 서울 지도 자료(map.json)를 캔버스에 그린다. 나중에 카카오맵으로 바꿀 자리
 const CaseMap=(()=>{
 const K=1/Math.cos(37.545*Math.PI/180),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const LOOK={light:{land:'#f1eff7',park:'#d8ecc4',water:'#a9cdf2',edge:'#d9d4e8',minor:'#fff',mid:'#fff',main:'#fff',high:'#d3c6f7',highEdge:'#a996e6',rail:'#aaa3bd',text:'#4a4460',halo:'#fffc',river:'#1f5f9e',st:'#4a1fd6'},
- dark:{land:'#1b1531',park:'#26382a',water:'#163a63',edge:'#120d24',minor:'#2c2448',mid:'#382f59',main:'#443a69',high:'#6549b8',highEdge:'#120d24',rail:'#665c86',text:'#d6cfea',halo:'#120d24d9',river:'#8fc0f0',st:'#c8ff00'}};
-let cv,cx,box,data,L={},v={x:0,y:0,z:.03},pins=[],on=()=>{},dirty=true,anim=null,look=LOOK.light,W=1,H=1;
+const LOOK={light:{land:'#f3f3f1',park:'#d6edcb',water:'#b4dbf4',edge:'#dcdee3',minor:'#fff',mid:'#fff',main:'#fff',high:'#d6d0f5',highEdge:'#aca1e4',rail:'#b3b5c0',text:'#4b4d59',halo:'#fffd',river:'#2f79a8',st:'#5a2be0'},
+ dark:{land:'#1d1e27',park:'#23352b',water:'#173a55',edge:'#14141b',minor:'#2a2b37',mid:'#343644',main:'#404252',high:'#54498f',highEdge:'#14141b',rail:'#5c5e6e',text:'#cfd0da',halo:'#15151ce0',river:'#8fc3e8',st:'#b39bff'}};
+let cv,cx,box,data,L={},v={x:0,y:0,z:.03},pins=[],on=()=>{},dirty=true,anim=null,look=LOOK.light,W=1,H=1,T=0,B=0,P=0;
 const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
 const at=(lon,lat)=>[(lon-data.o[0])*1e5,(data.span[1]-(lat-data.o[1])*1e5)*K];
 // 숫자 목록(앞 점과의 차이)을 선으로 푼다
 function path(list,close){const p=new Path2D();for(const c of list){let x=c[0],y=c[1];const Y=()=>(data.span[1]-y)*K;p.moveTo(x,Y());for(let i=2;i<c.length;i+=2){x+=c[i];y+=c[i+1];p.lineTo(x,Y())}if(close)p.closePath()}return p}
-const minZ=()=>Math.max(W/data.span[0],H/(data.span[1]*K));
-function clamp(){v.z=Math.min(.9,Math.max(minZ(),v.z));const a=W/2/v.z,b=H/2/v.z;v.x=Math.min(data.span[0]-a,Math.max(a,v.x));v.y=Math.min(data.span[1]*K-b,Math.max(b,v.y));dirty=true}
+const minZ=()=>Math.max(W/data.span[0],(H-B)/(data.span[1]*K));
+function clamp(){v.z=Math.min(.9,Math.max(minZ(),v.z));const a=W/2/v.z,b=H/2/v.z,c=(H/2-B)/v.z;v.x=Math.min(data.span[0]-a,Math.max(a,v.x));v.y=Math.min(data.span[1]*K-c,Math.max(b,v.y));dirty=true}
 const px=(x,y)=>[(x-v.x)*v.z+W/2,(y-v.y)*v.z+H/2];
 const shown=()=>pins.filter(p=>!p.no);
 function draw(){const r=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(W*r)||cv.height!==Math.round(H*r)){cv.width=Math.round(W*r);cv.height=Math.round(H*r)}
@@ -24,40 +24,42 @@ function draw(){const r=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round
  c.setLineDash([5/z,4/z]);s(L.rail,look.rail,1.4);c.setLineDash([]);
  // 글자: 앞에 그린 것과 겹치면 건너뛴다
  c.setTransform(r,0,0,r,0,0);c.textAlign='center';c.textBaseline='middle';const used=[];
- for(const p of shown()){const[x,y]=px(...p.p);used.push([x-62,y-68,x+62,y+26])}used.push([0,0,W,58],[W-104,H-120,W,H]);
+ for(const p of shown()){const[x,y]=px(...p.p);used.push([x-58,y-66,x+58,y+22])}used.push([0,0,W,T],[W-60,H-B-110,W,H-B],[0,H-B-4,W,H]);
  const label=(t,x,y,size,col,wt,dot)=>{const[a,b]=px(x,y);if(a<-20||a>W+20||b<-10||b>H+10)return;c.font=`${wt} ${size}px Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif`;const m=c.measureText(t).width/2+5,yy=dot?b+13:b,q=[a-m,(dot?b-5:yy-size*.7),a+m,yy+size*.7];
   if(used.some(u=>q[0]<u[2]&&q[2]>u[0]&&q[1]<u[3]&&q[3]>u[1]))return;used.push(q);if(dot){c.fillStyle=col;c.beginPath();c.arc(a,b,4,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(a,b,1.7,0,7);c.fill()}
   c.strokeStyle=look.halo;c.lineWidth=3.5;c.strokeText(t,a,yy);c.fillStyle=col;c.fillText(t,a,yy)};
- for(const[lon,lat]of[[126.945,37.5265],[127.018,37.5325],[127.0605,37.528],[126.9905,37.5125]])label('한강',...at(lon,lat),14,look.river,500);
+ for(const[lon,lat]of[[126.945,37.5265],[127.018,37.5325],[127.0605,37.528],[126.9905,37.5125]])label('한강',...at(lon,lat),13,look.river,400);
  const y=q=>(data.span[1]-q)*K;
  for(const n of['성수동','연남동','한남동']){const d=data.dong.find(d=>d[0]===n);if(d&&z>.045)label(n,d[1],y(d[2]),15,look.text,500)}
- if(z<.075)for(const d of data.gu)label(d[0],d[1],y(d[2]),14,look.text,500);
- if(z>.075)for(const d of data.st)label(d[0],d[1],y(d[2]),13,look.st,500,true);
- if(z>.075)for(const d of data.dong)label(d[0],d[1],y(d[2]),13,look.text,500);
+ if(z<.075)for(const d of data.gu)label(d[0],d[1],y(d[2]),14,look.text,400);
+ if(z>.075)for(const d of data.st)label(d[0],d[1],y(d[2]),12,look.st,500,true);
+ if(z>.075)for(const d of data.dong)label(d[0],d[1],y(d[2]),12,look.text,400);
  // 겹치는 매장은 하나로 묶고 몇 곳이 더 있는지 숫자로 보여 준다. 누르면 갈라질 만큼 확대한다
  const seen=[];for(const p of[...pins].sort((a,b)=>b.el.classList.contains('on')-a.el.classList.contains('on'))){const[x,y]=px(...p.p),o=!p.no&&x>-50&&x<W+50&&y>-10&&y<H+90,c=o&&v.z<.85&&seen.find(c=>Math.abs(c.x-x)<54&&Math.abs(c.y-y)<66);p.more=[];if(c)c.p.more.push(p.id);else if(o)seen.push({p,x,y});p.el.style.visibility=o&&!c?'':'hidden';p.el.style.transform=`translate(${x}px,${y}px) translate(-50%,-63px)`}
  for(const{p}of seen){const n=p.more.length?'+'+p.more.length:'';if((p.el.dataset.n||'')!==n){p.el.dataset.n=n;p.el.setAttribute('aria-label',p.el.lastChild.textContent+(n?` 외 ${p.more.length}곳, 확대해서 보기`:' 보기'))}}}
 // 묶인 곳이면 확대하고 true를 돌려준다
 function split(id){const p=pins.find(p=>p.id===id);if(!p?.more?.length)return false;const g=[p,...pins.filter(q=>p.more.includes(q.id))];let k=99;for(const q of g.slice(1)){const dx=Math.abs(q.p[0]-p.p[0]),dy=Math.abs(q.p[1]-p.p[1]);k=Math.min(k,Math.min(66/(dx||1e-6),78/(dy||1e-6)))}
- fly(g.reduce((n,q)=>n+q.p[0],0)/g.length,g.reduce((n,q)=>n+q.p[1],0)/g.length-24/Math.min(.9,k),Math.max(k,v.z*1.2));return true}
-let last='';function tell(){const a=shown().filter(p=>{const[x,y]=px(...p.p);return x>=0&&x<=W&&y>=0&&y<=H}).map(p=>p.id),k=a.join();if(k!==last){last=k;on(a)}}
+ const z=Math.min(.9,Math.max(k,v.z*1.2));fly(g.reduce((n,q)=>n+q.p[0],0)/g.length,g.reduce((n,q)=>n+q.p[1],0)/g.length+mid(z),z);return true}
+let last='',rest=0;function tell(){clearTimeout(rest);rest=setTimeout(()=>on.still?.(),180);const a=shown().filter(p=>{const[x,y]=px(...p.p);return x>=0&&x<=W&&y>=T*.6&&y<=H-P}).map(p=>p.id),k=a.join();if(k!==last){last=k;on(a)}}
 function frame(t){if(anim)anim(t);if(dirty){dirty=false;draw();if(!anim)tell()}requestAnimationFrame(frame)}
 const zoomAt=(k,x=W/2,y=H/2)=>{const a=(x-W/2)/v.z+v.x,b=(y-H/2)/v.z+v.y;v.z=Math.min(.9,Math.max(minZ(),v.z*k));v.x=a-(x-W/2)/v.z;v.y=b-(y-H/2)/v.z;clamp()};
 function fly(x,y,z,ms=650){z=Math.min(.9,Math.max(minZ(),z));const a={...v},t0=performance.now();if(still||!ms){Object.assign(v,{x,y,z});clamp();return}
  anim=t=>{const k=Math.min(1,Math.max(0,(t-t0)/ms)),e=k*k*(3-2*k);v.z=a.z*(z/a.z)**e;v.x=a.x+(x-a.x)*e;v.y=a.y+(y-a.y)*e;if(k===1)anim=null;clamp()}}
+// 검색 줄과 목록에 가리지 않는 자리의 가운데에 오게 하는 값
+const mid=z=>((B-T)/2-22)/z;
 // 고른 매장이 모두 보이게 맞춘다
 function fit(ids,ms){const p=pins.filter(p=>ids.includes(p.id)).map(p=>p.p),X=p.map(a=>a[0]),Y=p.map(a=>a[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
- if(p.length===1){fly(X[0],Y[0]-20/.14,.14,ms);return}const z=Math.min((W-130)/(x1-x0),(H-190)/(y1-y0||1),.14);fly((x0+x1)/2,(y0+y1)/2-(24/z),z,ms)}
+ if(p.length===1){fly(X[0],Y[0]+mid(.14),.14,ms);return}const z=Math.min((W-130)/(x1-x0),(H-T-B-120)/(y1-y0||1),.14),q=Math.max(minZ(),z);fly((x0+x1)/2,(y0+y1)/2+mid(q),q,ms)}
 async function init(canvas,holder,stores,change){cv=canvas;box=holder;cx=cv.getContext('2d');on=change;const r=await fetch('map.json');if(!r.ok)throw Error('map');data=await r.json();
  L.water=path(data.water.flat(),true);L.park=path(data.park.flat(),true);for(const k of['r1','r2','r3','r4','r5','rail'])L[k]=path(data[k]);
  pins=stores.map(s=>({id:s.id,p:at(...s.pos),el:s.pin}));holder.append(...pins.map(p=>p.el));
  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const first=W===1;W=w;H=h;if(first)fit(pins.map(p=>p.id),0);else clamp()};size();new ResizeObserver(size).observe(cv);
  const theme=()=>{look=dark()?LOOK.dark:LOOK.light;dirty=true};theme();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);document.fonts?.addEventListener?.('loadingdone',()=>{dirty=true});new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});document.fonts?.ready.then(()=>{dirty=true});
- const pts=new Map(),mid=()=>{const a=[...pts.values()];return a.length>1?{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2,d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}:{...a[0],d:0}};let m0=null;
+ const pts=new Map(),mid2=()=>{const a=[...pts.values()];return a.length>1?{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2,d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}:{...a[0],d:0}};let m0=null;
  const pos=e=>{const b=cv.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};
- const drag=(el,self)=>{let far=0;el.addEventListener('pointerdown',e=>{far=0;anim=null;el.setPointerCapture(e.pointerId);pts.set(e.pointerId,pos(e));m0=mid()});
-  el.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,pos(e));const m=mid();far+=Math.hypot(m.x-m0.x,m.y-m0.y);if(self&&far<8)return;v.x-=(m.x-m0.x)/v.z;v.y-=(m.y-m0.y)/v.z;if(m.d&&m0.d)zoomAt(m.d/m0.d,m.x,m.y);m0=m;clamp();change.moved?.()});
-  const up=e=>{pts.delete(e.pointerId);m0=pts.size?mid():null};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);if(self)el.addEventListener('click',e=>{if(far>=8){e.stopImmediatePropagation();e.preventDefault()}far=0},true)};
+ const drag=(el,self)=>{let far=0;el.addEventListener('pointerdown',e=>{far=0;anim=null;el.setPointerCapture(e.pointerId);pts.set(e.pointerId,pos(e));m0=mid2()});
+  el.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,pos(e));const m=mid2();far+=Math.hypot(m.x-m0.x,m.y-m0.y);if(self&&far<8)return;v.x-=(m.x-m0.x)/v.z;v.y-=(m.y-m0.y)/v.z;if(m.d&&m0.d)zoomAt(m.d/m0.d,m.x,m.y);m0=m;clamp();change.moved?.()});
+  const up=e=>{pts.delete(e.pointerId);m0=pts.size?mid2():null};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);if(self)el.addEventListener('click',e=>{if(far>=8){e.stopImmediatePropagation();e.preventDefault()}far=0},true)};
  drag(cv);for(const p of pins)drag(p.el,true);
  cv.addEventListener('wheel',e=>{e.preventDefault();anim=null;const p=pos(e);zoomAt(Math.exp(-Math.max(-60,Math.min(60,e.deltaY))*.004),p.x,p.y);change.moved?.()},{passive:false});
  cv.addEventListener('dblclick',e=>{const p=pos(e);zoomAt(1.8,p.x,p.y)});
@@ -65,4 +67,9 @@ async function init(canvas,holder,stores,change){cv=canvas;box=holder;cx=cv.getC
  requestAnimationFrame(frame)}
 // 조건에 맞는 매장의 핀만 보인다
 function only(ids){for(const p of pins)p.no=!ids.includes(p.id);last='-';dirty=true}
-return{init,fit,only,split,zoom:k=>{const z=v.z*k;fly(v.x,v.y,z,250)}}})();
+// 위아래로 가려지는 높이: t 검색 줄, b 반쯤 편 목록, p 접은 목록
+function inset(t,b,p){const m=B;T=t;B=b;P=p;if(data){v.y+=(b-m)/2/v.z;clamp()}last='-';dirty=true}
+// 매장 상세에 넣는 작은 지도
+function shot(el,pos){const w=el.clientWidth,h=el.clientHeight;if(!data||!w)return;const old=[cv,cx,W,H,{...v},pins,T,B];cv=el;cx=el.getContext('2d');W=w;H=h;T=B=0;pins=[];const[x,y]=at(...pos);v={x,y,z:.3};draw();[cv,cx,W,H,v,pins,T,B]=old}
+const far=pos=>{if(!data)return 0;const[x,y]=at(...pos);return Math.hypot(x-v.x,y-(v.y-mid(v.z)))};
+return{inset,shot,far,init,fit,only,split,zoom:k=>{const z=v.z*k;fly(v.x,v.y,z,250)}}})();
