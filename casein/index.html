@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>case:in 카세인 시제품</title>
-<meta name="claude:search" content="서울 지도와 목록에서 매장을 골라 실내를 3D로 둘러보고 면적, 영업시간, 편의시설, 메뉴, 사진, 소식, 리뷰를 보는 매장 지도 시제품. 검색, 조건 고르기, 저장, 리뷰 쓰기를 눌러 볼 수 있다. 보라에서 파랑으로 이어지는 색과 연두색 포인트. 플레이스, 로드뷰, 가상 투어, store map, virtual tour.">
+<meta name="claude:search" content="전국 지도와 목록에서 매장을 골라 실내를 3D로 둘러보고 면적, 영업시간, 편의시설, 메뉴, 사진, 소식, 리뷰를 보는 매장 지도 시제품. 검색, 조건 고르기, 저장, 리뷰 쓰기를 눌러 볼 수 있다. 보라에서 파랑으로 이어지는 색과 연두색 포인트. 플레이스, 로드뷰, 가상 투어, store map, virtual tour.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="description" content="가기 전에, 안에서 먼저 보는 매장 지도. 샘플 매장으로 만든 시제품이에요.">
 <meta property="og:title" content="case:in 카세인"><meta property="og:description" content="가기 전에, 안에서 먼저 보는 매장 지도 (시제품)"><meta property="og:type" content="website"><meta property="og:url" content="https://love-witch.github.io/testweb/casein/"><meta property="og:image" content="https://love-witch.github.io/testweb/casein/og.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235a2be0'/%3E%3Ccircle cx='16' cy='11' r='3.4' fill='%23c8ff00'/%3E%3Ccircle cx='16' cy='21.500' r='3.4' fill='%23c8ff00'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-<link rel="stylesheet" href="style.css?v=48c524d2"></head><body>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.css"><link rel="stylesheet" href="style.css?v=f342599d"></head><body>
 <main id="app">
-<section id="map" aria-label="서울 지도"><canvas id="mc" tabindex="0" role="application" aria-label="지도. 방향키로 움직이고 더하기, 빼기 키로 확대와 축소를 해요."></canvas><div id="pins"></div>
+<section id="map" aria-label="전국 지도"><div id="mc"></div><p id="nomap">지도를 불러오지 못했어요.<br>아래 목록은 그대로 볼 수 있어요.</p><div id="pins"></div>
 <div id="zoom"><button id="zi" aria-label="지도 확대"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="zo" aria-label="지도 축소"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
-<small id="credit">© OpenStreetMap, Overture Maps</small></section>
-<header id="top"><form id="sf" role="search"><h1><button type="button" id="home" aria-label="case:in 처음 화면">case<i>:</i>in</button></h1><button type="button" id="unfind" aria-label="검색 닫기"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><input id="q" type="search" placeholder="매장, 메뉴, 지역 검색" aria-label="매장, 메뉴, 지역 검색" autocomplete="off" enterkeyhint="search"><button type="button" id="qx" aria-label="검색어 지우기" hidden><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button><button id="qs" aria-label="검색"><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.200 16.200L20.500 20.500"/></svg></button></form>
+<small id="credit"><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></small></section>
+<header id="top"><form id="sf" role="search"><h1><button type="button" id="home" aria-label="case:in 처음 화면">case<i>:</i>in</button></h1><button type="button" id="unfind" aria-label="검색 닫기"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><input id="q" type="search" placeholder="지역, 역, 매장, 메뉴" aria-label="지역, 역, 매장, 메뉴 검색" autocomplete="off" enterkeyhint="search"><button type="button" id="qx" aria-label="검색어 지우기" hidden><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button><button id="qs" aria-label="검색"><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.200 16.200L20.500 20.500"/></svg></button></form>
 <div id="conds" role="group" aria-label="조건 고르기"></div></header>
 <section id="list" aria-label="매장 목록"><div id="grip"><button id="knob" aria-label="목록 펼치기"></button><div id="mode" role="group" aria-label="목록 종류"><button data-m="3d" aria-pressed="true">3D 매장</button><button data-m="real" aria-pressed="false">동네 가게</button></div><div id="areas" role="group" aria-label="지역 고르기"></div><div id="lh"><h2 id="count" role="status" tabindex="-1">매장을 불러오는 중</h2><button id="by" aria-haspopup="true"><span>가까운순</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></button></div></div>
 <div id="scroll"><ul id="items"><li class="sk"><i></i><i></i><b></b></li><li class="sk"><i></i><i></i><b></b></li></ul><div id="lp"></div><footer id="sample"><p id="src">3D 매장의 이름, 가격, 리뷰는 모두 지어낸 샘플이에요.</p><button id="about2">case:in 시제품 안내</button></footer></div></section>
@@ -30,7 +30,7 @@
 <dialog id="dlg" class="sheet" aria-labelledby="dh"><div class="dt"><h2 id="dh" tabindex="-1" autofocus>시제품 안내</h2><button data-x aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <p>눌러 보면서 흐름을 확인하는 시제품이에요. 3D 매장 네 곳은 모두 지어낸 샘플이고, 이름, 위치, 면적, 전화번호, 가격, 소식, 리뷰도 실제가 아니에요.</p>
 <h3>지금 되는 것</h3><p>지도와 목록, 검색과 조건 고르기, 매장 상세, 3D 실내 둘러보기, 탭과 쪽 넘기기, 사진 크게 보기, 저장, 공유, 길찾기 연결. 저장한 매장과 직접 쓴 리뷰는 지금 쓰는 기기에만 남고 다른 사람에게는 보이지 않아요.</p>
-<h3>동네 가게</h3><p>지도의 작은 점은 연남동에 있는 실제 가게예요. 소상공인시장진흥공단의 상가(상권)정보(공공데이터포털, 2026년 9월 기준)에서 음식점과 소매 가게만 가져왔어요. 이름, 업종, 주소, 위치만 있고, 카세인에 가입한 매장은 아니에요.</p><h3>아직 없는 것</h3><p>로그인, 여러 사람이 함께 보는 리뷰, 점주와 관리자 화면, 플레인서치 연동. 지도는 실제 서울 지도 자료로 그린 임시 지도이고, 나중에 카카오맵으로 바꿀 수 있어요.</p>
+<h3>동네 가게</h3><p>전국의 실제 음식점과 소매 가게예요. 소상공인시장진흥공단의 상가(상권)정보(공공데이터포털, 2026년 9월 기준)에서 가져왔어요. 이름, 업종, 주소, 위치만 있고, 카세인에 가입한 매장은 아니에요.</p><h3>아직 없는 것</h3><p>로그인, 여러 사람이 함께 보는 리뷰, 점주와 관리자 화면, 플레인서치 연동. 지도는 누구나 쓸 수 있는 OpenStreetMap 자료로 그렸고, 나중에 카카오맵으로 바꿀 수 있어요.</p>
 <h3>샘플 실내</h3><p>카페와 편집숍은 천장과 바닥까지 담긴 360도 그림, 식당은 벽, 바닥, 천장 사진을 붙인 방식이에요. 카페는 자유 이용 사진(Poly Haven의 Comfy Cafe, Lythwood Lounge)이고, 위층은 다른 건물 사진이에요. 식당과 편집숍은 컴퓨터로 그린 가상의 공간이에요. 카페 붉은벽돌은 휴대폰으로 찍은 실제 카페 사진이고, 얼굴과 상호를 가렸어요. 사진에 없는 천장과 바닥 끝은 비슷한 색으로 흐리게 채웠어요. 메뉴와 상품 사진도 컴퓨터로 그린 그림이에요.</p></dialog>
 <dialog id="ds" class="sheet" aria-labelledby="dsh"><div class="dt"><h2 id="dsh" tabindex="-1" autofocus>정렬</h2><button data-x aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="opts"></div></dialog>
 <dialog id="dp" class="sheet" aria-labelledby="ph"><div class="dt"><h2 id="ph" tabindex="-1" autofocus></h2><button data-x aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="pb"></div></dialog>
@@ -41,5 +41,5 @@
 <p class="note">시제품이라 로그인 없이 써 볼 수 있고, 지금 쓰는 기기에만 저장돼요.</p>
 <div class="end"><button type="button" id="rd">지우기</button><button class="cta">저장하기</button></div></form></dialog>
 <p id="toast" role="status"></p>
-<script src="map.js?v=f5367b08"></script><script src="tour.js?v=528bfbdc"></script><script src="app.js?v=5457dc10"></script>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script><script src="places.js?v=109f6166"></script><script src="map.js?v=a47d5ad7"></script><script src="tour.js?v=528bfbdc"></script><script src="app.js?v=bd6038ca"></script>
 </body></html>
